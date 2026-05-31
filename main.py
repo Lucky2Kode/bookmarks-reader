@@ -60,6 +60,9 @@ def list_chrome_profiles() -> list[tuple[str, str]]:
             continue
         if not (child / "Preferences").exists():
             continue
+        has_bookmarks = (child / "Bookmarks").exists() or (child / "AccountBookmarks").exists()
+        if not has_bookmarks:
+            continue
         try:
             with (child / "Preferences").open("r", encoding="utf-8") as f:
                 prefs = json.load(f)
